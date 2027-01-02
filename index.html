@@ -127,6 +127,7 @@ h3{font-size:1.08rem;margin:0 0 4px;letter-spacing:-.02em}
 .pc-no{display:grid;place-content:center;width:52px;height:52px;border-radius:12px;background:var(--sign);color:var(--yellow);font-weight:900;font-size:1.35rem;font-variant-numeric:tabular-nums}
 .pcard.done .pc-no{background:var(--exit);color:#fff}
 .pc-when{font-size:.82rem;font-weight:800;color:var(--exit-deep);flex:1}
+.pc-tool{align-self:flex-start;font-size:.8rem;font-weight:800;color:var(--ink);background:var(--exit-tint);border:1px solid var(--exit-soft);border-radius:8px;padding:3px 9px}
 .pc-t{font-size:1.14rem;line-height:1.38;letter-spacing:-.02em}
 .pc-s{font-size:.86rem;color:var(--ink2);line-height:1.5;flex:1}
 .pc-bar{display:block;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
@@ -477,10 +478,10 @@ const EVENT = {
    where: "chat"(채팅 창) / "agent"(안티그래비티 에이전트 창)
    ========================================================= */
 const PRACTICES = [
-  { id: "p4", no: "01", part: "am", session: "1차시", short: "폴더 정리", tool: "코덱스 · 안티그래비티", title: "복잡한 폴더 정리 맡기기",
+  { id: "p4", no: "01", part: "am", session: "1차시", short: "폴더 정리", tool: "코덱스 (ChatGPT 무료 계정)", title: "복잡한 폴더 정리 맡기기",
     summary: "AI 에이전트에게 내 일을 대신 시켜 봐요. 에이전트가 내 컴퓨터에서 파일을 직접 옮기는 모습이 채팅 AI와 가장 다른 점이에요.",
     success: "가짜 바탕화면 파일들이 종류별 폴더로 정리되면 완료",
-    steps: [["연습 폴더 받기", "아래 버튼으로 받아 바탕화면에 압축을 풀어요."], ["폴더 열기", "에이전트 앱(코덱스 또는 안티그래비티)에서 1_정리가_필요한_바탕화면 폴더를 열어요."], ["프롬프트 ① 보내기", "오른쪽 에이전트 창에 붙여 넣어요."], ["계획 확인", "AI가 보여 준 계획을 읽고 진행을 허락해요."], ["결과 확인", "파일 탐색기에서 폴더가 어떻게 바뀌었는지 봐요."]],
+    steps: [["연습 폴더 받기", "아래 버튼으로 받아 바탕화면에 압축을 풀어요."], ["코덱스로 바꾸기", "ChatGPT 앱 왼쪽 위 ‘ChatGPT ▾’를 눌러 Codex를 골라요."], ["프로젝트 만들기", "새 채팅 → 프로젝트 선택 → 새 프로젝트 → 폴더 추가로 1_정리가_필요한_바탕화면을 고르고 ‘폴더 신뢰’를 눌러요."], ["프롬프트 ① 보내기", "아래 입력창에 붙여 넣고 보내요."], ["계획 확인", "AI가 보여 준 계획을 읽고 진행을 허락해요."], ["결과 확인", "파일 탐색기에서 폴더가 어떻게 바뀌었는지 봐요."]],
     prepText: "가짜 파일만 들어 있는 연습 폴더로 해요. 진짜 바탕화면은 연수가 끝난 뒤, 중요한 파일을 USB나 클라우드에 복사해 두고 해 보세요.",
     links: [{ label: "연습 폴더 내려받기", href: "practice.zip", dl: true, file: "ZIP", fileText: "가짜 파일 21개 · 개인정보 없음" }],
     prompts: [{ label: "프롬프트 ① 정리하기", where: "agent", text: "이 폴더에 있는 파일들을 종류별로 정리해줘.\n'사진', '문서', '표', '메모' 폴더를 만들어서 옮겨 주고,\n이름이 비슷한 파일(최종, 진짜최종 같은)은 지우지 말고 '중복 확인' 폴더에 모아줘.\n옮기기 전에 어떻게 정리할지 계획을 먼저 보여줘." },
@@ -488,10 +489,10 @@ const PRACTICES = [
     note: { kind: "info", text: "‘옮기기 전에 계획을 먼저 보여줘’를 꼭 붙이세요. 사고를 막는 한 줄이에요." },
     safe: "오늘은 연습 폴더로만 해요. 학생 자료 폴더는 열지 않아요." },
 
-  { id: "p5", no: "02", part: "am", session: "1차시", short: "문서 작성", tool: "코덱스 · 안티그래비티", title: "2026 가정통신문으로 2027 버전 만들기",
+  { id: "p5", no: "02", part: "am", session: "1차시", short: "문서 작성", tool: "코덱스 (ChatGPT 무료 계정)", title: "2026 가정통신문으로 2027 버전 만들기",
     summary: "우리 학교 양식 그대로인 2026학년도 가정통신문 2개를 에이전트에게 주고, 2027학년도 버전을 새 폴더에 만들어 달라고 맡겨요.",
     success: "2027 폴더에 날짜·요일이 맞게 바뀐 가정통신문 2개가 생기면 완료",
-    steps: [["프로젝트로 열기", "에이전트 앱에서 2_문서작성_연습 폴더를 프로젝트로 열어요."], ["프롬프트 ① 보내기", "상담주간 안내를 2027 버전으로 만들어 달라고 해요."], ["허락하기", "프로그램 설치나 명령 실행을 물으면 읽고 허락해요."], ["한글로 열어 확인", "2027 폴더의 hwpx를 한글로 열어 날짜·요일을 달력과 맞춰 봐요."], ["프롬프트 ② 해 보기", "겨울방학 안내도 2027 버전으로 만들어요. 2028년 2월 29일(윤년)에 주의!"]],
+    steps: [["프로젝트 만들기", "01처럼 새 프로젝트를 만들고 2_문서작성_연습 폴더를 골라 ‘폴더 신뢰’를 눌러요."], ["프롬프트 ① 보내기", "상담주간 안내를 2027 버전으로 만들어 달라고 해요."], ["허락하기", "프로그램 설치나 명령 실행을 물으면 읽고 허락해요."], ["한글로 열어 확인", "2027 폴더의 hwpx를 한글로 열어 날짜·요일을 달력과 맞춰 봐요."], ["프롬프트 ② 해 보기", "겨울방학 안내도 2027 버전으로 만들어요. 2028년 2월 29일(윤년)에 주의!"]],
     prepText: "연습 폴더의 2_문서작성_연습 폴더에 학교 양식 그대로인 2026학년도 가정통신문 2개가 한글(.hwpx) 파일로 들어 있어요. 학교 이름과 전화번호는 00으로 가렸어요.",
     links: [{ label: "연습 폴더 전체(ZIP)", href: "practice.zip", dl: true, file: "ZIP", fileText: "2026 가정통신문 2개(.hwpx) · 가짜 학생 명단" }, { label: "상담주간 안내.hwpx", href: "files/2026학년도 1학기 학부모 상담주간 운영 안내.hwpx", dl: true }, { label: "겨울방학 안내.hwpx", href: "files/2026학년도 겨울방학 생활 안내.hwpx", dl: true }],
     prompts: [{ label: "프롬프트 ① 상담주간 안내 2027 버전", where: "agent", text: "'2026학년도 1학기 학부모 상담주간 운영 안내.hwpx'를 참고해서 2027학년도 버전 hwpx 파일을 만들어줘.\n'2027' 새 폴더에 저장하고, 양식과 글꼴, 표는 그대로 두고 연도·날짜·요일만 바꿔줘.\n상담 기간은 2027. 3. 24.부터 4. 7.까지, 신청 마감은 상담 시작 전날, 발송일은 3. 19.로 해줘.\n요일은 2027년 달력에 맞게 고치고, 바꾼 부분을 표로 알려줘." },
@@ -501,38 +502,38 @@ const PRACTICES = [
     note: { kind: "warn", text: "옛 한글(.hwp) 파일은 AI가 잘 읽지 못해요. 한글에서 ‘다른 이름으로 저장 → 한글 표준 문서(.hwpx)’로 바꾼 뒤 맡기세요. 한글로 열 때 ‘손상’ 경고가 나오면 위쪽 프롬프트에서 ‘경고가 뜰 때’를 골라 복사해 보내면 돼요." },
     safe: "실제 학생 이름·연락처가 적힌 회신서는 넣지 않아요. 빈 양식만 맡겨요." },
 
-  { id: "p6", no: "03", part: "am", session: "2차시", short: "웹앱 만들기", tool: "코덱스 · 안티그래비티", title: "바이브 코딩으로 웹앱 만들기 기초",
-    summary: "말로 설명해서 다이어리를 함께 만들어 보고, 내 수업에 필요한 앱을 하나 만들어요. 다음 차시에 쓸 깃허브도 미리 알아 둬요.",
-    success: "내가 만든 앱이 브라우저에서 열리면 완료",
-    steps: [["아이디어 정하기", "내 수업이나 업무에 있으면 좋을 앱을 한 가지 떠올려요."], ["새 폴더 만들기", "바탕화면에 my-diary 폴더를 만들고 에이전트 앱으로 열어요."], ["다이어리 만들기", "프롬프트 ①을 보내고 index.html을 더블클릭해 열어요."], ["말로 고치기", "프롬프트 ②처럼 한 번에 하나씩 고쳐요."], ["나만의 앱", "새 폴더에서 프롬프트 ③으로 내 앱을 만들어요."]],
-    prepText: "앱마다 폴더를 하나씩 따로 만들어요. 폴더 이름은 영어로 지으면 깃허브 주소가 깔끔해요.",
-    links: [],
-    prompts: [{ label: "프롬프트 ① 다이어리 만들기", where: "agent", text: "선생님용 일정 다이어리 웹앱을 만들어줘.\nindex.html 파일 하나로 만들고, 월별 달력에서 날짜를 누르면 일정을 추가하고 지울 수 있게 해줘.\n일정은 브라우저에 저장되게 하고, 학교 행사·수업·업무를 색으로 구분해줘.\n휴대폰에서도 보기 좋게 만들어줘." },
-              { label: "프롬프트 ② 고치기", where: "agent", text: "오늘 날짜를 눈에 띄게 표시하고, 이번 주 일정을 달력 옆에 목록으로 보여줘." },
-              { label: "프롬프트 ③ 나만의 앱 (아이디어를 누르면 바뀌어요)", where: "agent", ideaTpl: "'{앱}' 웹앱을 만들어줘.\nindex.html 파일 하나로 만들고, 중학생도 쉽게 쓸 수 있게 크고 예쁘게 만들어줘.\n학생 개인정보는 저장하지 않게 해줘.\n교실 TV 화면에서도 잘 보이게 해줘.",
+  { id: "p6", no: "03", part: "am", session: "2차시", short: "웹앱 만들기", tool: "제미나이 캔버스", title: "바이브 코딩으로 웹앱 만들기 기초",
+    summary: "제미나이 캔버스에 말로 설명해서 다이어리 웹앱을 만들고, 내 수업에 필요한 앱을 하나 더 만들어요. 만든 앱은 파일로 내려받아 다음 차시에 깃허브에 올려요.",
+    success: "내가 만든 앱의 index.html 파일이 내 컴퓨터에 생기면 완료",
+    steps: [["캔버스 켜기", "gemini.google.com → 입력창의 ＋ → 도구 더보기 → Canvas를 눌러요."], ["다이어리 만들기", "프롬프트 ①을 붙여 넣고 보내요. 오른쪽(또는 아래)에 미리보기가 나와요."], ["말로 고치기", "프롬프트 ②처럼 한 번에 하나씩 고쳐요. ‘코드’ 탭을 누르면 AI가 쓴 코드도 볼 수 있어요."], ["파일로 받기", "내보내기 → 코드 다운로드로 받고, 파일 이름을 index.html로 바꿔요."], ["나만의 앱", "새 채팅에서 Canvas를 켜고 프롬프트 ③으로 내 앱을 만들어요."]],
+    prepText: "구글 계정(개인 Gmail 가능)으로 제미나이에 로그인해요. 앱마다 폴더를 하나씩 만들어 index.html을 넣어 두면 다음 차시에 올리기 쉬워요.",
+    links: [{ label: "제미나이 열기", href: "https://gemini.google.com/" }],
+    prompts: [{ label: "프롬프트 ① 다이어리 만들기", where: "canvas", text: "선생님용 일정 다이어리 웹앱을 만들어줘.\nHTML 파일 하나로 만들고, 월별 달력에서 날짜를 누르면 일정을 추가하고 지울 수 있게 해줘.\n일정은 브라우저에 저장되게 하고, 학교 행사·수업·업무를 색으로 구분해줘.\n휴대폰에서도 보기 좋게 만들어줘." },
+              { label: "프롬프트 ② 고치기", where: "canvas", text: "오늘 날짜를 눈에 띄게 표시하고, 이번 주 일정을 달력 옆에 목록으로 보여줘." },
+              { label: "프롬프트 ③ 나만의 앱 (아이디어를 누르면 바뀌어요)", where: "canvas", ideaTpl: "'{앱}' 웹앱을 만들어줘.\nHTML 파일 하나로 만들고, 중학생도 쉽게 쓸 수 있게 크고 예쁘게 만들어줘.\n학생 개인정보는 저장하지 않게 해줘.\n교실 TV 화면에서도 잘 보이게 해줘.",
                 ideas: ["우리 반 자리 바꾸기", "발표 순서 뽑기", "수업 타이머", "단원 복습 퀴즈", "모둠 나누기", "독서 기록장", "칭찬 스티커판"] }],
-    note: { kind: "info", text: "깃허브는 내가 만든 앱을 보관하고 인터넷 주소로 공유하는 곳이에요. 이 차시가 끝나기 전에 깃허브 로그인이 되는지 확인해 두세요. 다음 3차시에 앱을 올려요." },
+    note: { kind: "info", text: "캔버스는 파일을 내 컴퓨터에 바로 만들지 않아요. 꼭 ‘코드 다운로드’로 받아 두세요. 받은 파일을 더블클릭하면 브라우저에서 앱이 열려요." },
     safe: "학생 이름이나 점수를 저장하는 앱은 만들지 않아요." },
 
-  { id: "p7", no: "04", part: "am", session: "3차시", short: "깃허브", tool: "GitHub", title: "깃허브로 배포하고 공유하기",
-    summary: "03에서 만든 앱에 누구나 열 수 있는 인터넷 주소를 만들고 갤러리에 올려요.",
+  { id: "p7", no: "04", part: "am", session: "3차시", short: "깃허브", tool: "GitHub 웹사이트", title: "깃허브로 배포하고 공유하기",
+    summary: "03에서 받은 index.html을 깃허브 웹사이트에 직접 올리고, Pages를 켜서 누구나 여는 주소를 만들어요. 에이전트를 쓰지 않아 사용량이 들지 않아요.",
     success: "https://아이디.github.io/저장소이름 주소가 열리면 완료",
-    steps: [["앱 폴더 열기", "03에서 만든 앱 폴더를 에이전트 앱으로 열어요."], ["프롬프트 ① 보내기", "로그인 창이 뜨면 내 깃허브 계정으로 로그인해요."], ["Pages 켜기", "저장소 Settings → Pages에서 Branch를 main으로 Save."], ["주소 열기", "1~2분 뒤 내 앱 주소로 들어가 봐요."], ["갤러리에 올리기", "공유 탭에 주소를 올리고 설문에 답해요."]],
-    prepText: "깃허브 로그인 정보(ID·PW)를 준비해 주세요. 윈도우는 Git이 설치되어 있어야 에이전트가 올릴 수 있어요.",
+    steps: [["새 저장소 만들기", "github.com 로그인 → 오른쪽 위 ＋ → New repository. 이름(예: my-diary)을 쓰고 Public으로 두고 Create repository."], ["파일 올리기", "‘uploading an existing file’을 누르거나, 저장소 화면의 ＋ → Upload files를 눌러 index.html을 끌어다 놓아요."], ["저장하기", "아래 초록색 Commit changes를 눌러요."], ["Pages 켜기", "Settings → 왼쪽 Pages → Branch를 main, 폴더 /(root)로 두고 Save."], ["주소 열고 공유하기", "1~2분 뒤 Pages 화면 위에 나오는 주소로 들어가 보고, 공유 탭에 올려요."]],
+    prepText: "깃허브에 로그인해 두세요. 올릴 파일 이름은 꼭 index.html이어야 주소로 바로 열려요.",
     links: [{ label: "깃허브 열기", href: "https://github.com/" }, { label: "공유 탭으로", href: "#share", inside: true }],
-    prompts: [{ label: "프롬프트 ① 깃허브에 올리기", where: "agent", text: "이 폴더를 내 깃허브에 공개 저장소로 올려줘. 저장소 이름은 폴더 이름과 같게 해줘.\n올린 뒤 GitHub Pages로 웹 주소를 만드는 방법을 순서대로 알려줘." },
-              { label: "프롬프트 ② 고친 내용 다시 올리기", where: "agent", text: "방금 고친 내용을 깃허브에 다시 올려줘." }],
-    more: { title: "에이전트로 안 올라가면? 웹에서 직접 올리기", items: ["github.com 로그인 → 오른쪽 위 + → New repository", "저장소 이름 입력, Public 선택 → Create repository", "uploading an existing file 글자를 누르고 index.html을 끌어다 놓기 → Commit changes", "Settings → Pages → Branch를 main, 폴더 /(root) → Save", "1~2분 뒤 https://아이디.github.io/저장소이름 으로 접속"] },
-    note: { kind: "info", text: "주소가 404로 나오면 2분만 기다렸다가 새로고침해 보세요." },
+    prompts: [{ label: "주소 규칙", where: "memo", text: "내 앱 주소 = https://깃허브아이디.github.io/저장소이름/\n예) 아이디가 ocean-teacher, 저장소가 my-diary 라면\nhttps://ocean-teacher.github.io/my-diary/" },
+              { label: "고친 앱 다시 올리기", where: "memo", text: "1. 저장소 화면 ＋ → Upload files\n2. 고친 index.html을 끌어다 놓기 (같은 이름이면 새 파일로 바뀌어요)\n3. Commit changes\n4. 1~2분 뒤 주소에서 Ctrl+Shift+R 로 새로고침" }],
+    more: { title: "에이전트에게 ‘깃허브에 올려줘’ 해도 되나요?", items: ["돼요. 다만 에이전트는 명령을 여러 번 실행하며 결과를 읽기 때문에 사용량이 꽤 들어요.", "로그인·권한 문제가 생기면 여러 번 다시 시도하면서 무료 한도가 빨리 찰 수 있어요.", "내 깃허브 권한을 에이전트에게 줘야 해요.", "그래서 한두 번 올릴 때는 웹에서 직접 올리는 게 가장 빠르고 안전해요."] },
     safe: "공개 저장소는 누구나 볼 수 있어요. 개인정보가 든 파일은 올리지 않아요." }
 ];
 
 const FAQ = [
-  ["‘사용량 한도’ 메시지가 떠요", "무료 사용량을 다 쓴 거예요. 옆 선생님과 짝이 되어 함께 하거나, 다른 에이전트 앱(코덱스↔안티그래비티)으로 바꿔 이어서 해 보세요."],
-  ["AI가 ‘허용할까요?’라고 계속 물어봐요", "내 컴퓨터에서 명령을 실행하기 전에 허락을 받는 거예요. 연습 폴더 안의 작업이면 허용해도 괜찮아요."],
-  ["깃허브 로그인 창이 안 떠요", "Git 설치를 확인하고, 그래도 안 되면 04 실습의 ‘웹에서 직접 올리기’로 끌어다 놓아 올려요."],
+  ["‘사용량 한도에 도달해 오후 ○시까지 사용할 수 없습니다’가 떠요", "무료 사용량을 다 쓴 거예요. 화면에 다시 쓸 수 있는 시간이 나와요. 옆 선생님과 짝이 되어 함께 하거나, 안티그래비티를 개인 Gmail 계정으로 로그인해 이어서 해 보세요. (penz 계정은 오후 실습용으로 아껴 두세요.)"],
+  ["AI가 ‘허용할까요?’라고 계속 물어봐요", "내 컴퓨터에서 명령을 실행하기 전에 허락을 받는 거예요. 연습 폴더 안의 작업이면 허용해도 괜찮아요. 코덱스 입력창 아래 ‘나 대신 승인’은 켜지 말고 한 번씩 읽고 허락해요."],
+  ["깃허브에 구글로 가입했는데 비밀번호 로그인이 안 돼요", "구글로 가입한 계정은 비밀번호 칸 대신 아래 ‘Continue with Google’을 눌러 로그인해요."],
   ["안티그래비티 penz 계정 로그인이 안 돼요", "나이스아이디@penz.kr 형식으로 입력했는지 확인해 주세요. 그래도 안 되면 학교 정보 담당 선생님께 계정 상태를 확인해 주세요."],
   ["AI가 만든 한글 파일이 ‘손상’ 경고와 함께 안 열려요", "AI가 글자만 바꾸고 줄 배치 기록을 그대로 두면 생기는 일이에요. 02 실습 프롬프트에서 ‘경고가 뜰 때’를 골라 복사해 에이전트에게 보내면 고쳐 줘요."],
+  ["캔버스 미리보기가 하얗게만 나와요", "잠시 기다리거나 새로고침해 보세요. 그래도 안 되면 ‘코드 다운로드’로 받은 파일을 더블클릭해 열어 보면 돼요."],
   ["결과가 마음에 안 들어요", "처음부터 다시 하지 말고 ‘버튼을 더 크게’처럼 고칠 점을 하나씩 말해 주세요."]
 ];
 
@@ -743,7 +744,7 @@ function extraHTML(sub) {
           <pre id="xtext">${esc(extraText(it))}</pre>
           <div class="prompt-f"><small>${esc(it.title)}</small><button class="btn sm yel" type="button" id="xCopy">복사하기</button></div>
         </div>
-        ${it.tag === "app" ? `<div class="note info">캔버스에서 <b>내보내기 → 코드 다운로드</b>로 받은 파일 이름을 index.html로 바꾸면, 04 실습처럼 깃허브에 올려 주소로 나눠 줄 수 있어요.</div>` : `<div class="note info">같은 프롬프트를 제미나이 <b>Gem</b>이나 ChatGPT <b>GPT</b>로 저장하면 매번 붙여 넣지 않아도 돼요.</div>`}
+        ${it.tag === "app" ? `<div class="note info">캔버스에서 <b>내보내기 → 코드 다운로드</b>로 받은 파일 이름을 index.html로 바꾸면, 04 실습처럼 깃허브에 올려 주소로 나눠 줄 수 있어요.</div>` : `<div class="note info">자주 쓰는 프롬프트는 메모장에 모아 두거나, 제미나이의 <b>스킬</b>로 저장해 두면 매번 붙여 넣지 않아도 돼요. (예전 ‘Gem’은 없어지고 스킬로 바뀌었어요.)</div>`}
         <div class="safe"><span aria-hidden="true">🔒</span><span><b>안전 약속</b> AI가 만든 글은 그대로 쓰지 말고, 사실과 표현을 선생님이 꼭 확인해요.</span></div>
       </div>
     </div>
@@ -801,6 +802,7 @@ function homeHTML() {
     const done = isPracDone(p), n = pracStepCount(p), on = nowGo === p.id;
     return `<a class="pcard ${done ? "done" : ""} ${on ? "now" : ""}" href="#am/${p.id}">
       <span class="pc-top"><span class="pc-no">${p.no}</span><span class="pc-when">${esc(p.session)}${timeOf(p) ? " · " + timeOf(p) : ""}</span>${on ? '<span class="chip now">지금</span>' : done ? '<span class="chip ok">완료</span>' : ""}</span>
+      <span class="pc-tool">🛠 ${esc(p.tool)}</span>
       <strong class="pc-t">${esc(p.title)}</strong>
       <span class="pc-s">${esc(p.success)}</span>
       <span class="pc-bar" aria-label="${n}/${p.steps.length}단계"><i style="width:${n / p.steps.length * 100}%"></i></span>
@@ -898,7 +900,7 @@ function practiceHTML(p) {
       <div>
         <div class="kit"><p>${esc(p.prepText)}</p>${links}</div>
         <div class="prompt">
-          <div class="prompt-h"><strong>프롬프트 <span class="where ${q.where}">${q.where === "agent" ? "에이전트 창에 붙여 넣기" : "채팅 창에 붙여 넣기"}</span></strong></div>
+          <div class="prompt-h"><strong>${q.where === "memo" ? "알아 두기" : "프롬프트"} <span class="where ${q.where}">${({ agent: "코덱스 입력창에 붙여 넣기", canvas: "제미나이 캔버스에 붙여 넣기", memo: "04 실습 메모" })[q.where] || "채팅 창에 붙여 넣기"}</span></strong></div>
           ${p.prompts.length > 1 ? `<div class="ptabs" role="group" aria-label="프롬프트 고르기">${p.prompts.map((x, i) => `<button type="button" data-psel="${p.id}:${i}" aria-pressed="${i === sel}">${esc(x.label.replace(/\s*\(.*\)$/, ""))}</button>`).join("")}</div>` : ""}
           ${q.ideas ? `<div class="ideas" role="group" aria-label="앱 아이디어">${q.ideas.map((x, k) => `<button type="button" data-idea="${p.id}:${sel}" data-val="${esc(x)}" aria-pressed="${k === 0}">${esc(x)}</button>`).join("")}</div>` : ""}
           <pre id="ptext">${esc(text)}</pre>
@@ -941,7 +943,7 @@ const TERMS = [
     mean: "AI가 특정 일을 늘 같은 방식으로 잘하도록 미리 적어 둔 작업 설명서예요. 보통 SKILL.md라는 파일로 만들어요.",
     like: "새로 온 조수에게 건네는 ‘우리 학교 보도자료 작성 매뉴얼’이나 요리 레시피 카드예요. 한 번 만들어 두면 매번 설명하지 않아도 돼요.",
     ex: "“가정통신문은 인사말 → 안내 내용 → 회신 방법 순서로, 날짜는 2027. 4. 13.(화) 형식으로 써.” 같은 규칙을 적어 둬요.",
-    use: "문서를 같은 형식으로 반복해서 만들 때", go: "am/p5" },
+    use: "문서를 같은 형식으로 반복해서 만들 때 · 제미나이도 예전 ‘Gem’ 대신 ‘스킬’을 써요", go: "am/p5" },
   { id: "webapp", ic: "🌐", w: "웹앱", en: "Web App", short: "설치 없이 주소로 여는 앱",
     mean: "설치하지 않고 인터넷 브라우저에서 바로 열어 쓰는 프로그램이에요. 오늘 만드는 웹앱은 index.html 파일 하나로 되어 있어요.",
     like: "앱스토어에서 내려받지 않아도, 주소만 알면 누구나 여는 앱이에요. 학생들은 크롬북에서 링크만 누르면 돼요.",
