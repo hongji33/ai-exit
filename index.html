@@ -95,6 +95,11 @@ h3{font-size:1.08rem;margin:0 0 4px;letter-spacing:-.02em}
 .xhead h2{margin:0 0 4px;font-size:1.25rem}
 .xhead p{margin:0;color:var(--ink2);font-size:.88rem}
 .xdesc{color:var(--ink2);line-height:1.65;margin:0 0 14px}
+.xpre{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px}
+.xpre span{font-weight:800;font-size:.86rem;margin-right:4px}
+.xpre button{font:inherit;font-size:.88rem;font-weight:800;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.xpre button:hover{border-color:var(--exit)}
+.xpre button[aria-pressed="true"]{background:var(--sign);color:var(--yellow);border-color:var(--sign)}
 .xfields{display:grid;gap:12px;margin:14px 0 8px}
 .xfields label{display:grid;gap:6px}
 .xfields label>span{font-weight:800;font-size:.9rem}
@@ -590,8 +595,18 @@ const EXTRA = {
 - 글에 꼭 들어가야 할 개념: {꼭 들어갈 개념}
 
 첫 인사에서 "이름 같은 개인정보는 쓰지 마세요"라고 안내한 뒤, 작성한 글을 붙여 넣어 달라고 하세요.` },
-    { id: "x2", em: "📈", title: "원리 시각화 인터랙티브 웹앱", tag: "app", tool: "제미나이 캔버스",
-      desc: "슬라이더를 움직이면 그래프나 모형이 바로 바뀌는 수업용 시뮬레이션이에요. 2차시에 배운 캔버스로 만들어요.",
+    { id: "x2", em: "📈", title: "원리 시각화 웹앱 (전 교과)", tag: "app", tool: "제미나이 캔버스",
+      presets: [
+        ["수학", { "교과·학년": "중학교 3학년 수학", "보여 줄 원리": "이차함수 y = a(x-p)² + q 의 그래프 변화", "추가 기능": "꼭짓점을 빨간 점으로 표시하고, 마우스를 올리면 좌표가 보이게" }],
+        ["과학", { "교과·학년": "중학교 1학년 과학", "보여 줄 원리": "볼록렌즈와 물체 사이 거리에 따라 상의 크기와 위치가 바뀌는 모습", "추가 기능": "빛이 지나가는 길(광선)을 색깔 선으로 그려 주기" }],
+        ["정보", { "교과·학년": "중학교 2학년 정보", "보여 줄 원리": "버블 정렬이 막대를 한 단계씩 비교하고 바꾸는 과정", "추가 기능": "‘한 단계씩’ 버튼과 비교 횟수 세기" }],
+        ["기술·가정", { "교과·학년": "중학교 2학년 기술·가정", "보여 줄 원리": "매달 저축하는 금액과 이자율에 따라 모이는 돈이 달라지는 모습(단리와 복리 비교)", "추가 기능": "막대그래프로 단리와 복리를 나란히 보여 주기" }],
+        ["사회", { "교과·학년": "중학교 3학년 사회", "보여 줄 원리": "수요와 공급 곡선이 움직일 때 균형 가격과 거래량이 바뀌는 모습", "추가 기능": "두 곡선이 만나는 점에 가격과 양을 표시하기" }],
+        ["미술", { "교과·학년": "중학교 1학년 미술", "보여 줄 원리": "명도와 채도를 바꾸면 색의 느낌이 어떻게 달라지는지", "추가 기능": "같은 그림에 색을 바로 입혀 보고, 어울리는 색 조합 3가지 추천하기" }],
+        ["체육", { "교과·학년": "중학교 2학년 체육", "보여 줄 원리": "던지는 각도와 속도에 따라 공이 날아가는 거리와 높이가 바뀌는 모습", "추가 기능": "가장 멀리 날아간 기록을 표시하기" }],
+        ["음악", { "교과·학년": "중학교 1학년 음악", "보여 줄 원리": "음의 높이(진동수)와 소리 크기에 따라 파형이 바뀌는 모습", "추가 기능": "버튼을 누르면 실제 소리도 들리게 하기" }]
+      ],
+      desc: "슬라이더를 움직이면 그래프나 모형이 바로 바뀌는 수업용 시뮬레이션이에요. 수학뿐 아니라 어느 교과든 돼요. 아래 교과 버튼을 누르면 예시가 채워져요.",
       fields: [["교과·학년", "중학교 3학년 수학"], ["보여 줄 원리", "이차함수 y = a(x-p)² + q 의 그래프 변화"], ["추가 기능", "꼭짓점을 빨간 점으로 표시하고, 마우스를 올리면 좌표가 보이게"]],
       tpl: `수업에 바로 쓸 수 있는 인터랙티브 시뮬레이션 웹앱을 HTML 파일 하나(CSS, JS 포함)로 만들어 주세요.
 
@@ -734,6 +749,7 @@ function extraHTML(sub) {
         <div class="xhead"><span class="xem" aria-hidden="true">${it.em}</span><div><h2>${esc(it.title)}</h2><p><em class="xt xt-${it.tag}">${tagTxt}</em> ${esc(it.tool)}</p></div></div>
         <p class="xdesc">${esc(it.desc)}</p>
         ${it.warn ? `<div class="note warn"><b>가상 자료로만 연습해요.</b> 실제 학생 이름·상담 내용·학생부 문장은 넣지 마세요. 채워 둔 예시도 지어낸 내용이에요.</div>` : ""}
+        ${it.presets ? `<div class="xpre" role="group" aria-label="교과 예시"><span>교과 예시</span>${it.presets.map((pr, i) => `<button type="button" data-xpre="${it.id}:${i}" aria-pressed="${it.presets[i][1]["보여 줄 원리"] === (vals["보여 줄 원리"] || (i === 0 ? it.presets[0][1]["보여 줄 원리"] : ""))}">${esc(pr[0])}</button>`).join("")}</div>` : ""}
         <div class="xfields">${it.fields.map(f => { const v = vals[f[0]]; const long = f[1].length > 40; return `<label><span>${esc(f[0])}</span>${long ? `<textarea rows="3" data-xf="${it.id}|${esc(f[0])}" placeholder="${esc(f[1])}">${esc(v || "")}</textarea>` : `<input type="text" data-xf="${it.id}|${esc(f[0])}" placeholder="${esc(f[1])}" value="${esc(v || "")}">`}</label>`; }).join("")}</div>
         <p class="hint">비워 두면 흐린 글씨의 예시가 그대로 들어가요. 고친 내용은 이 컴퓨터에만 저장돼요.</p>
         <button class="btn sm line" type="button" data-xreset="${it.id}">예시로 되돌리기</button>
@@ -1122,6 +1138,8 @@ document.addEventListener("click", async e => {
   }
   const xs = e.target.closest("[data-xsel]");
   if (xs) { const [sb, i] = xs.dataset.xsel.split(":"); extraSel[sb] = +i; const keep = window.scrollY; route(); window.scrollTo(0, keep); return; }
+  const xp = e.target.closest("[data-xpre]");
+  if (xp) { const [id, i] = xp.dataset.xpre.split(":"); const it = [...EXTRA.subj, ...EXTRA.dept, ...EXTRA.mine].find(x => x.id === id); extraVals[id] = Object.assign({}, it.presets[+i][1]); store.set("v3extra", extraVals); const keep = window.scrollY; route(); window.scrollTo(0, keep); toast(it.presets[+i][0] + " 예시를 넣었어요. 빈칸을 고쳐 써도 돼요"); return; }
   const xr = e.target.closest("[data-xreset]");
   if (xr) { delete extraVals[xr.dataset.xreset]; store.set("v3extra", extraVals); const keep = window.scrollY; route(); window.scrollTo(0, keep); toast("예시로 되돌렸어요"); return; }
   if (e.target.closest("#xCopy")) {
