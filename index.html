@@ -80,8 +80,11 @@ h3{font-size:1.08rem;margin:0 0 4px;letter-spacing:-.02em}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 
 /* ── 홈 ── */
-.hero2{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:28px 32px}
-.hero2 h1{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:8px}
+.hero2{display:flex;align-items:center;gap:28px;padding:26px 32px}
+.hero2 .h2l{display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:center}
+.hero2 .h2l .sign{grid-row:span 2;margin:0}
+.hero2 h1{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:0 0 6px}
+.hero2 .lead{margin:0}
 .hero2 .sign{margin-bottom:16px}
 .hero2 .facts{margin-top:0;grid-template-columns:repeat(2,1fr)}
 .hero2 .facts div:last-child:nth-child(odd){grid-column:1/-1}
@@ -338,7 +341,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media (max-width:900px){
-  .hero2{grid-template-columns:1fr;padding:22px 18px}
+  .hero2{padding:22px 18px}
+  .hero2 .h2l{display:block}
+  .hero2 .h2l .sign{margin-bottom:14px}
   .pcards{grid-template-columns:1fr 1fr}
   .home,.prep,.pgrid,.versus,.faq,.gal,.survey,.terms{grid-template-columns:1fr}
   .tlist{grid-template-columns:repeat(4,1fr)}
@@ -421,8 +426,9 @@ const EVENT = {
   facts: [
     { k: "일시", v: "1월 7일(목)", s: "오전 09:30–12:20" },
     { k: "장소", v: "디지털스페이스 1실", s: "오션중학교" },
-    { k: "대상", v: "강서구 중학교 교사", s: "20명 내외 · 선착순" },
+    { k: "대상", v: "북부 관내 중학교 교사", s: "20명 내외 · 선착순" },
     { k: "점심", v: "12:20–13:30", s: "AI융합교육원 제공" },
+    { k: "준비물", v: "개인 노트북", s: "코덱스 · 깃허브 · 안티그래비티(penz) 로그인 확인" },
     { k: "참고", v: "자율연수", s: "연수시간 미인정" }
   ],
   flow: [
@@ -451,36 +457,36 @@ const PRACTICES = [
   { id: "p4", no: "01", part: "am", session: "1차시", short: "폴더 정리", tool: "코덱스 · 안티그래비티", title: "복잡한 폴더 정리 맡기기",
     summary: "AI 에이전트에게 내 일을 대신 시켜 봐요. 에이전트가 내 컴퓨터에서 파일을 직접 옮기는 모습이 채팅 AI와 가장 다른 점이에요.",
     success: "가짜 바탕화면 파일들이 종류별 폴더로 정리되면 완료",
-    steps: [["연습 폴더 받기", "아래 버튼으로 받아 바탕화면에 압축을 풀어요."], ["폴더 열기", "에이전트 앱(코덱스 또는 안티그래비티)에서 1_정리가_필요한_바탕화면 폴더를 열어요."], ["부탁 ① 보내기", "오른쪽 에이전트 창에 붙여 넣어요."], ["계획 확인", "AI가 보여 준 계획을 읽고 진행을 허락해요."], ["결과 확인", "파일 탐색기에서 폴더가 어떻게 바뀌었는지 봐요."]],
+    steps: [["연습 폴더 받기", "아래 버튼으로 받아 바탕화면에 압축을 풀어요."], ["폴더 열기", "에이전트 앱(코덱스 또는 안티그래비티)에서 1_정리가_필요한_바탕화면 폴더를 열어요."], ["프롬프트 ① 보내기", "오른쪽 에이전트 창에 붙여 넣어요."], ["계획 확인", "AI가 보여 준 계획을 읽고 진행을 허락해요."], ["결과 확인", "파일 탐색기에서 폴더가 어떻게 바뀌었는지 봐요."]],
     prepText: "가짜 파일만 들어 있는 연습 폴더로 해요. 진짜 바탕화면은 연수가 끝난 뒤, 중요한 파일을 USB나 클라우드에 복사해 두고 해 보세요.",
     links: [{ label: "연습 폴더 내려받기", href: "practice.zip", dl: true, file: "ZIP", fileText: "가짜 파일 21개 · 개인정보 없음" }],
-    prompts: [{ label: "부탁 ① 정리하기", where: "agent", text: "이 폴더에 있는 파일들을 종류별로 정리해줘.\n'사진', '문서', '표', '메모' 폴더를 만들어서 옮겨 주고,\n이름이 비슷한 파일(최종, 진짜최종 같은)은 지우지 말고 '중복 확인' 폴더에 모아줘.\n옮기기 전에 어떻게 정리할지 계획을 먼저 보여줘." },
-              { label: "부탁 ② 결과 요약", where: "agent", text: "정리한 결과를 '정리 결과.md' 파일에 표로 요약해줘. 어떤 파일을 어디로 옮겼는지 적어줘." }],
+    prompts: [{ label: "프롬프트 ① 정리하기", where: "agent", text: "이 폴더에 있는 파일들을 종류별로 정리해줘.\n'사진', '문서', '표', '메모' 폴더를 만들어서 옮겨 주고,\n이름이 비슷한 파일(최종, 진짜최종 같은)은 지우지 말고 '중복 확인' 폴더에 모아줘.\n옮기기 전에 어떻게 정리할지 계획을 먼저 보여줘." },
+              { label: "프롬프트 ② 결과 요약", where: "agent", text: "정리한 결과를 '정리 결과.md' 파일에 표로 요약해줘. 어떤 파일을 어디로 옮겼는지 적어줘." }],
     note: { kind: "info", text: "‘옮기기 전에 계획을 먼저 보여줘’를 꼭 붙이세요. 사고를 막는 한 줄이에요." },
     safe: "오늘은 연습 폴더로만 해요. 학생 자료 폴더는 열지 않아요." },
 
   { id: "p5", no: "02", part: "am", session: "1차시", short: "문서 작성", tool: "코덱스 · 안티그래비티", title: "2026 가정통신문으로 2027 버전 만들기",
     summary: "우리 학교 양식 그대로인 2026학년도 가정통신문 2개를 에이전트에게 주고, 2027학년도 버전을 새 폴더에 만들어 달라고 맡겨요.",
     success: "2027 폴더에 날짜·요일이 맞게 바뀐 가정통신문 2개가 생기면 완료",
-    steps: [["프로젝트로 열기", "에이전트 앱에서 2_문서작성_연습 폴더를 프로젝트로 열어요."], ["부탁 ① 보내기", "상담주간 안내를 2027 버전으로 만들어 달라고 해요."], ["허락하기", "프로그램 설치나 명령 실행을 물으면 읽고 허락해요."], ["한글로 열어 확인", "2027 폴더의 hwpx를 한글로 열어 날짜·요일을 달력과 맞춰 봐요."], ["부탁 ② 해 보기", "겨울방학 안내도 2027 버전으로 만들어요. 2028년 2월 29일(윤년)에 주의!"]],
+    steps: [["프로젝트로 열기", "에이전트 앱에서 2_문서작성_연습 폴더를 프로젝트로 열어요."], ["프롬프트 ① 보내기", "상담주간 안내를 2027 버전으로 만들어 달라고 해요."], ["허락하기", "프로그램 설치나 명령 실행을 물으면 읽고 허락해요."], ["한글로 열어 확인", "2027 폴더의 hwpx를 한글로 열어 날짜·요일을 달력과 맞춰 봐요."], ["프롬프트 ② 해 보기", "겨울방학 안내도 2027 버전으로 만들어요. 2028년 2월 29일(윤년)에 주의!"]],
     prepText: "연습 폴더의 2_문서작성_연습 폴더에 학교 양식 그대로인 2026학년도 가정통신문 2개가 한글(.hwpx) 파일로 들어 있어요. 학교 이름과 전화번호는 00으로 가렸어요.",
     links: [{ label: "연습 폴더 전체(ZIP)", href: "practice.zip", dl: true, file: "ZIP", fileText: "2026 가정통신문 2개(.hwpx) · 가짜 학생 명단" }, { label: "상담주간 안내.hwpx", href: "files/2026학년도 1학기 학부모 상담주간 운영 안내.hwpx", dl: true }, { label: "겨울방학 안내.hwpx", href: "files/2026학년도 겨울방학 생활 안내.hwpx", dl: true }],
-    prompts: [{ label: "부탁 ① 상담주간 안내 2027 버전", where: "agent", text: "'2026학년도 1학기 학부모 상담주간 운영 안내.hwpx'를 참고해서 2027학년도 버전 hwpx 파일을 만들어줘.\n'2027' 새 폴더에 저장하고, 양식과 글꼴, 표는 그대로 두고 연도·날짜·요일만 바꿔줘.\n상담 기간은 2027. 3. 24.부터 4. 7.까지, 신청 마감은 상담 시작 전날, 발송일은 3. 19.로 해줘.\n요일은 2027년 달력에 맞게 고치고, 바꾼 부분을 표로 알려줘." },
-              { label: "부탁 ② 겨울방학 안내 2027 버전", where: "agent", text: "'2026학년도 겨울방학 생활 안내.hwpx'도 같은 방식으로 2027학년도 버전을 만들어 '2027' 폴더에 넣어줘.\n방학은 2027. 12. 30.부터 2028. 2. 29.까지, 개학은 2028. 3. 2.로 하고, 확인서 제출일과 발송일도 알맞게 바꿔줘.\n요일은 달력에 맞게 고치고, 바꾼 부분을 표로 알려줘." },
+    prompts: [{ label: "프롬프트 ① 상담주간 안내 2027 버전", where: "agent", text: "'2026학년도 1학기 학부모 상담주간 운영 안내.hwpx'를 참고해서 2027학년도 버전 hwpx 파일을 만들어줘.\n'2027' 새 폴더에 저장하고, 양식과 글꼴, 표는 그대로 두고 연도·날짜·요일만 바꿔줘.\n상담 기간은 2027. 3. 24.부터 4. 7.까지, 신청 마감은 상담 시작 전날, 발송일은 3. 19.로 해줘.\n요일은 2027년 달력에 맞게 고치고, 바꾼 부분을 표로 알려줘." },
+              { label: "프롬프트 ② 겨울방학 안내 2027 버전", where: "agent", text: "'2026학년도 겨울방학 생활 안내.hwpx'도 같은 방식으로 2027학년도 버전을 만들어 '2027' 폴더에 넣어줘.\n방학은 2027. 12. 30.부터 2028. 2. 29.까지, 개학은 2028. 3. 2.로 하고, 확인서 제출일과 발송일도 알맞게 바꿔줘.\n요일은 달력에 맞게 고치고, 바꾼 부분을 표로 알려줘." },
               { label: "경고가 뜰 때", where: "agent", text: "2027 폴더의 hwpx 파일을 한글로 열었더니 '문서가 손상되었거나 변조되었을 가능성이 있습니다'라는 경고가 나와.\n한글에서 바로 열리도록 고쳐서 다시 저장해줘. (줄 배치 정보 linesegarray를 지우면 돼)" },
-              { label: "부탁 ③ 이름 지운 사본 (가짜 명단으로만)", where: "agent", text: "'가상_학생명단(연습용).csv'에서 이름은 '학생1, 학생2…'로 바꾸고 보호자 연락처 칸은 지운 사본을 만들어줘.\n'익명' 폴더에 저장하고, 원본 파일은 건드리지 마." }],
-    note: { kind: "warn", text: "옛 한글(.hwp) 파일은 AI가 잘 읽지 못해요. 한글에서 ‘다른 이름으로 저장 → 한글 표준 문서(.hwpx)’로 바꾼 뒤 맡기세요. 한글로 열 때 ‘손상’ 경고가 나오면 위쪽 부탁에서 ‘경고가 뜰 때’를 골라 복사해 보내면 돼요." },
+              { label: "프롬프트 ③ 이름 지운 사본 (가짜 명단으로만)", where: "agent", text: "'가상_학생명단(연습용).csv'에서 이름은 '학생1, 학생2…'로 바꾸고 보호자 연락처 칸은 지운 사본을 만들어줘.\n'익명' 폴더에 저장하고, 원본 파일은 건드리지 마." }],
+    note: { kind: "warn", text: "옛 한글(.hwp) 파일은 AI가 잘 읽지 못해요. 한글에서 ‘다른 이름으로 저장 → 한글 표준 문서(.hwpx)’로 바꾼 뒤 맡기세요. 한글로 열 때 ‘손상’ 경고가 나오면 위쪽 프롬프트에서 ‘경고가 뜰 때’를 골라 복사해 보내면 돼요." },
     safe: "실제 학생 이름·연락처가 적힌 회신서는 넣지 않아요. 빈 양식만 맡겨요." },
 
   { id: "p6", no: "03", part: "am", session: "2차시", short: "웹앱 만들기", tool: "코덱스 · 안티그래비티", title: "바이브 코딩으로 웹앱 만들기 기초",
     summary: "말로 설명해서 다이어리를 함께 만들어 보고, 내 수업에 필요한 앱을 하나 만들어요. 다음 차시에 쓸 깃허브도 미리 알아 둬요.",
     success: "내가 만든 앱이 브라우저에서 열리면 완료",
-    steps: [["아이디어 정하기", "내 수업이나 업무에 있으면 좋을 앱을 한 가지 떠올려요."], ["새 폴더 만들기", "바탕화면에 my-diary 폴더를 만들고 에이전트 앱으로 열어요."], ["다이어리 만들기", "부탁 ①을 보내고 index.html을 더블클릭해 열어요."], ["말로 고치기", "부탁 ②처럼 한 번에 하나씩 고쳐요."], ["나만의 앱", "새 폴더에서 부탁 ③으로 내 앱을 만들어요."]],
+    steps: [["아이디어 정하기", "내 수업이나 업무에 있으면 좋을 앱을 한 가지 떠올려요."], ["새 폴더 만들기", "바탕화면에 my-diary 폴더를 만들고 에이전트 앱으로 열어요."], ["다이어리 만들기", "프롬프트 ①을 보내고 index.html을 더블클릭해 열어요."], ["말로 고치기", "프롬프트 ②처럼 한 번에 하나씩 고쳐요."], ["나만의 앱", "새 폴더에서 프롬프트 ③으로 내 앱을 만들어요."]],
     prepText: "앱마다 폴더를 하나씩 따로 만들어요. 폴더 이름은 영어로 지으면 깃허브 주소가 깔끔해요.",
     links: [],
-    prompts: [{ label: "부탁 ① 다이어리 만들기", where: "agent", text: "선생님용 일정 다이어리 웹앱을 만들어줘.\nindex.html 파일 하나로 만들고, 월별 달력에서 날짜를 누르면 일정을 추가하고 지울 수 있게 해줘.\n일정은 브라우저에 저장되게 하고, 학교 행사·수업·업무를 색으로 구분해줘.\n휴대폰에서도 보기 좋게 만들어줘." },
-              { label: "부탁 ② 고치기", where: "agent", text: "오늘 날짜를 눈에 띄게 표시하고, 이번 주 일정을 달력 옆에 목록으로 보여줘." },
-              { label: "부탁 ③ 나만의 앱 (아이디어를 누르면 바뀌어요)", where: "agent", ideaTpl: "'{앱}' 웹앱을 만들어줘.\nindex.html 파일 하나로 만들고, 중학생도 쉽게 쓸 수 있게 크고 예쁘게 만들어줘.\n학생 개인정보는 저장하지 않게 해줘.\n교실 TV 화면에서도 잘 보이게 해줘.",
+    prompts: [{ label: "프롬프트 ① 다이어리 만들기", where: "agent", text: "선생님용 일정 다이어리 웹앱을 만들어줘.\nindex.html 파일 하나로 만들고, 월별 달력에서 날짜를 누르면 일정을 추가하고 지울 수 있게 해줘.\n일정은 브라우저에 저장되게 하고, 학교 행사·수업·업무를 색으로 구분해줘.\n휴대폰에서도 보기 좋게 만들어줘." },
+              { label: "프롬프트 ② 고치기", where: "agent", text: "오늘 날짜를 눈에 띄게 표시하고, 이번 주 일정을 달력 옆에 목록으로 보여줘." },
+              { label: "프롬프트 ③ 나만의 앱 (아이디어를 누르면 바뀌어요)", where: "agent", ideaTpl: "'{앱}' 웹앱을 만들어줘.\nindex.html 파일 하나로 만들고, 중학생도 쉽게 쓸 수 있게 크고 예쁘게 만들어줘.\n학생 개인정보는 저장하지 않게 해줘.\n교실 TV 화면에서도 잘 보이게 해줘.",
                 ideas: ["우리 반 자리 바꾸기", "발표 순서 뽑기", "수업 타이머", "단원 복습 퀴즈", "모둠 나누기", "독서 기록장", "칭찬 스티커판"] }],
     note: { kind: "info", text: "깃허브는 내가 만든 앱을 보관하고 인터넷 주소로 공유하는 곳이에요. 이 차시가 끝나기 전에 깃허브 로그인이 되는지 확인해 두세요. 다음 3차시에 앱을 올려요." },
     safe: "학생 이름이나 점수를 저장하는 앱은 만들지 않아요." },
@@ -488,11 +494,11 @@ const PRACTICES = [
   { id: "p7", no: "04", part: "am", session: "3차시", short: "깃허브", tool: "GitHub", title: "깃허브로 배포하고 공유하기",
     summary: "03에서 만든 앱에 누구나 열 수 있는 인터넷 주소를 만들고 갤러리에 올려요.",
     success: "https://아이디.github.io/저장소이름 주소가 열리면 완료",
-    steps: [["앱 폴더 열기", "03에서 만든 앱 폴더를 에이전트 앱으로 열어요."], ["부탁 ① 보내기", "로그인 창이 뜨면 내 깃허브 계정으로 로그인해요."], ["Pages 켜기", "저장소 Settings → Pages에서 Branch를 main으로 Save."], ["주소 열기", "1~2분 뒤 내 앱 주소로 들어가 봐요."], ["갤러리에 올리기", "공유 탭에 주소를 올리고 설문에 답해요."]],
+    steps: [["앱 폴더 열기", "03에서 만든 앱 폴더를 에이전트 앱으로 열어요."], ["프롬프트 ① 보내기", "로그인 창이 뜨면 내 깃허브 계정으로 로그인해요."], ["Pages 켜기", "저장소 Settings → Pages에서 Branch를 main으로 Save."], ["주소 열기", "1~2분 뒤 내 앱 주소로 들어가 봐요."], ["갤러리에 올리기", "공유 탭에 주소를 올리고 설문에 답해요."]],
     prepText: "깃허브 로그인 정보(ID·PW)를 준비해 주세요. 윈도우는 Git이 설치되어 있어야 에이전트가 올릴 수 있어요.",
     links: [{ label: "깃허브 열기", href: "https://github.com/" }, { label: "공유 탭으로", href: "#share", inside: true }],
-    prompts: [{ label: "부탁 ① 깃허브에 올리기", where: "agent", text: "이 폴더를 내 깃허브에 공개 저장소로 올려줘. 저장소 이름은 폴더 이름과 같게 해줘.\n올린 뒤 GitHub Pages로 웹 주소를 만드는 방법을 순서대로 알려줘." },
-              { label: "부탁 ② 고친 내용 다시 올리기", where: "agent", text: "방금 고친 내용을 깃허브에 다시 올려줘." }],
+    prompts: [{ label: "프롬프트 ① 깃허브에 올리기", where: "agent", text: "이 폴더를 내 깃허브에 공개 저장소로 올려줘. 저장소 이름은 폴더 이름과 같게 해줘.\n올린 뒤 GitHub Pages로 웹 주소를 만드는 방법을 순서대로 알려줘." },
+              { label: "프롬프트 ② 고친 내용 다시 올리기", where: "agent", text: "방금 고친 내용을 깃허브에 다시 올려줘." }],
     more: { title: "에이전트로 안 올라가면? 웹에서 직접 올리기", items: ["github.com 로그인 → 오른쪽 위 + → New repository", "저장소 이름 입력, Public 선택 → Create repository", "uploading an existing file 글자를 누르고 index.html을 끌어다 놓기 → Commit changes", "Settings → Pages → Branch를 main, 폴더 /(root) → Save", "1~2분 뒤 https://아이디.github.io/저장소이름 으로 접속"] },
     note: { kind: "info", text: "주소가 404로 나오면 2분만 기다렸다가 새로고침해 보세요." },
     safe: "공개 저장소는 누구나 볼 수 있어요. 개인정보가 든 파일은 올리지 않아요." }
@@ -602,13 +608,11 @@ function homeHTML() {
         <h1>${esc(EVENT.title).replace(/\n/g, "<br>")}</h1>
         <p class="lead">${esc(EVENT.summary)}</p>
       </div>
-      <div class="facts">${EVENT.facts.map(f => `<div><small>${esc(f.k)}</small><strong>${esc(f.v)}</strong><span>${esc(f.s)}</span></div>`).join("")}</div>
     </section>
     <section class="pmain" aria-label="오전 실습">
       <div class="pm-h"><h2>오전 실습</h2><div class="goal sm"><span class="ck" aria-hidden="true">✓</span><div><small>오늘의 성공</small><strong>${esc(EVENT.success)}</strong></div></div></div>
       <div class="pcards">${cards}</div>
     </section>
-    <p class="basis">${esc(EVENT.basis)}</p>
   </div>`;
 }
 
@@ -689,7 +693,7 @@ function practiceHTML(p) {
         <div class="kit"><p>${esc(p.prepText)}</p>${links}</div>
         <div class="prompt">
           <div class="prompt-h"><strong>프롬프트 <span class="where ${q.where}">${q.where === "agent" ? "에이전트 창에 붙여 넣기" : "채팅 창에 붙여 넣기"}</span></strong></div>
-          ${p.prompts.length > 1 ? `<div class="ptabs" role="group" aria-label="부탁 고르기">${p.prompts.map((x, i) => `<button type="button" data-psel="${p.id}:${i}" aria-pressed="${i === sel}">${esc(x.label.replace(/\s*\(.*\)$/, ""))}</button>`).join("")}</div>` : ""}
+          ${p.prompts.length > 1 ? `<div class="ptabs" role="group" aria-label="프롬프트 고르기">${p.prompts.map((x, i) => `<button type="button" data-psel="${p.id}:${i}" aria-pressed="${i === sel}">${esc(x.label.replace(/\s*\(.*\)$/, ""))}</button>`).join("")}</div>` : ""}
           ${q.ideas ? `<div class="ideas" role="group" aria-label="앱 아이디어">${q.ideas.map((x, k) => `<button type="button" data-idea="${p.id}:${sel}" data-val="${esc(x)}" aria-pressed="${k === 0}">${esc(x)}</button>`).join("")}</div>` : ""}
           <pre id="ptext">${esc(text)}</pre>
           <div class="prompt-f"><small>${esc(q.label)}</small><button class="btn sm yel" type="button" id="copyBtn">복사하기</button></div>
@@ -718,7 +722,7 @@ const TERMS = [
     ex: "“옮기기 전에 계획을 먼저 보여줘”처럼 확인 단계를 넣으면 실수가 줄어요.",
     use: "모든 실습의 ‘복사하기’", go: "am/p4" },
   { id: "agent", ic: "🧑‍💼", w: "에이전트", en: "AI Agent", short: "내 일을 대신 해 주는 AI",
-    mean: "부탁을 받으면 스스로 계획을 세우고, 내 컴퓨터에서 파일을 열고 고치고 저장까지 해 주는 AI예요. 코덱스와 안티그래비티가 에이전트예요.",
+    mean: "프롬프트를 받으면 스스로 계획을 세우고, 내 컴퓨터에서 파일을 열고 고치고 저장까지 해 주는 AI예요. 코덱스와 안티그래비티가 에이전트예요.",
     like: "채팅 AI가 방법을 알려 주는 사서라면, 에이전트는 일을 직접 해 주는 조수예요.",
     ex: "“작년 가정통신문으로 올해 버전을 만들어 2027 폴더에 저장해줘” → 에이전트가 파일을 직접 만들어요.",
     use: "1차시 에이전트에게 일 시키기", go: "am/p4" },
