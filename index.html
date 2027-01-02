@@ -79,6 +79,29 @@ h3{font-size:1.08rem;margin:0 0 4px;letter-spacing:-.02em}
 .btn.sm{padding:7px 13px;font-size:.88rem;border-radius:10px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 
+
+/* ── 더 해보기 ── */
+.xtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin:18px 0 22px}
+.xtabs button{display:flex;align-items:center;gap:10px;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:800;font-size:.98rem;cursor:pointer;min-width:0}
+.xtabs button>span{font-size:1.3rem}
+.xtabs button em{margin-left:auto}
+.xtabs button:hover{border-color:var(--exit)}
+.xtabs button[aria-pressed="true"]{border-color:var(--exit);background:var(--exit-tint);box-shadow:inset 0 0 0 1px var(--exit)}
+.xt{font-style:normal;font-size:.72rem;font-weight:800;border-radius:6px;padding:2px 7px;white-space:nowrap;background:var(--blue-soft);color:#1F4FA3}
+.xt.xt-app{background:var(--amber-soft);color:#7A5600}
+.xt.xt-both{background:var(--exit-tint);color:var(--exit-deep)}
+.xhead{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.xem{display:grid;place-content:center;width:52px;height:52px;border-radius:14px;background:var(--sign);font-size:1.5rem;flex:none}
+.xhead h2{margin:0 0 4px;font-size:1.25rem}
+.xhead p{margin:0;color:var(--ink2);font-size:.88rem}
+.xdesc{color:var(--ink2);line-height:1.65;margin:0 0 14px}
+.xfields{display:grid;gap:12px;margin:14px 0 8px}
+.xfields label{display:grid;gap:6px}
+.xfields label>span{font-weight:800;font-size:.9rem}
+.xfields input,.xfields textarea{font:inherit;font-size:.95rem;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box;resize:vertical}
+.xfields input:focus,.xfields textarea:focus{outline:none;border-color:var(--exit);box-shadow:0 0 0 3px rgba(10,159,90,.15)}
+.xfields ::placeholder{color:#9AA6A1}
+.xgrid .prompt pre{max-height:520px;overflow:auto}
 /* ── 홈 ── */
 .hero2{display:flex;align-items:center;gap:28px;padding:26px 32px}
 .hero2 .h2l{display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:center}
@@ -366,7 +389,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 @media (max-width:640px){
   .top .wrap{gap:8px}
-  .menu{order:3;flex-basis:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  .menu{order:3;flex-basis:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
   .menu a.main::before{content:none}
   .pcards{grid-template-columns:1fr}
   .menu a{text-align:center;padding:7px 2px;font-size:13.5px;background:var(--bg)}
@@ -545,10 +568,193 @@ function setSize(n) { document.documentElement.dataset.size = n; $$(".fs button"
 $$(".fs button").forEach(b => b.addEventListener("click", () => setSize(b.dataset.size)));
 setSize(store.get("fs", "0"));
 
+/* ── 더 해보기 (추가 실습) ── */
+const EXTRA = {
+  subj: [
+    { id: "x1", em: "💬", title: "소크라테스식 논술·토론 코치", tag: "chat", tool: "제미나이 · ChatGPT 채팅",
+      desc: "학생 글을 대신 고쳐 주지 않고, 질문으로 생각을 키워 주는 튜터예요. 국어·사회·도덕 수행평가 전에 써 보세요.",
+      fields: [["주제", "인공지능과 저작권"], ["꼭 들어갈 개념", "공정 이용"]],
+      tpl: `당신은 학생의 사고력을 키워 주는 친절하고 날카로운 '소크라테스식 논술 튜터'입니다.
+학생이 자기 주장과 근거를 입력하면 아래 규칙에 따라 대화하세요.
+
+[규칙]
+1. 학생의 글을 대신 고쳐 주거나 모범 답안을 쓰지 마세요.
+2. 가장 잘된 점 1가지를 먼저 구체적으로 칭찬하세요.
+3. 논리적 비약, 근거 부족, 예상 반론 중 1가지만 골라 열린 질문으로 되물으세요.
+4. 한 번에 질문은 1개만 하고, 학생이 답할 때까지 기다리세요.
+5. 3번 이상 주고받은 뒤, 학생의 최종본을 [논리성 / 근거의 타당성 / 표현력] 3가지로 짧게 피드백하고 마무리하세요.
+
+[이번 과제]
+- 주제: {주제}
+- 글에 꼭 들어가야 할 개념: {꼭 들어갈 개념}
+
+첫 인사에서 "이름 같은 개인정보는 쓰지 마세요"라고 안내한 뒤, 작성한 글을 붙여 넣어 달라고 하세요.` },
+    { id: "x2", em: "📈", title: "원리 시각화 인터랙티브 웹앱", tag: "app", tool: "제미나이 캔버스",
+      desc: "슬라이더를 움직이면 그래프나 모형이 바로 바뀌는 수업용 시뮬레이션이에요. 2차시에 배운 캔버스로 만들어요.",
+      fields: [["교과·학년", "중학교 3학년 수학"], ["보여 줄 원리", "이차함수 y = a(x-p)² + q 의 그래프 변화"], ["추가 기능", "꼭짓점을 빨간 점으로 표시하고, 마우스를 올리면 좌표가 보이게"]],
+      tpl: `수업에 바로 쓸 수 있는 인터랙티브 시뮬레이션 웹앱을 HTML 파일 하나(CSS, JS 포함)로 만들어 주세요.
+
+[주제]
+- 교과·학년: {교과·학년}
+- 보여 줄 원리: {보여 줄 원리}
+
+[필수 기능]
+1. 슬라이더로 값을 바꾸면 그래프나 모형이 실시간으로 바뀌게 해 주세요.
+2. 지금 값과 함께, 변화의 원리를 한 줄로 쉽게 설명하는 '개념 알림 상자'를 넣어 주세요.
+3. '처음으로' 버튼과, 학생이 직접 값을 바꿔 풀어 보는 '미니 미션 3개'를 넣어 주세요.
+4. 추가 기능: {추가 기능}
+
+[디자인]
+- 전자칠판(큰 화면)과 태블릿에서 모두 깨지지 않게 만들어 주세요.
+- 글자는 크고 또렷하게, 배경은 눈이 편한 밝은 색으로 해 주세요.` },
+    { id: "x3", em: "🗣️", title: "수준 맞춤 영어 롤플레잉", tag: "chat", tool: "제미나이 · ChatGPT 채팅",
+      desc: "AI가 상황 속 인물이 되어 짧게 대화하고, 끝나면 한글 피드백을 줘요. 제2외국어도 언어만 바꾸면 돼요.",
+      fields: [["상황", "런던의 카페에서 알레르기 성분을 물어보며 음료를 주문하는 상황"], ["학생 수준", "중학교 2학년 (쉬운 단어, 짧은 문장)"], ["꼭 써 볼 표현", "Could you tell me if ~"]],
+      tpl: `당신은 영어 회화 연습을 돕는 롤플레잉 파트너입니다.
+
+[상황]
+- 상황: {상황}
+- 학생 수준: {학생 수준}
+
+[대화 규칙]
+1. 한 번에 2문장을 넘기지 마세요.
+2. 학생이 틀려도 대화를 끊고 지적하지 말고 자연스럽게 이어 가세요.
+3. 학생이 '{꼭 써 볼 표현}' 표현을 한 번 이상 쓰도록 자연스럽게 유도하세요.
+4. 5번 주고받거나 학생이 FINISH 라고 쓰면 대화를 끝내고, 아래 피드백을 한글로 보여 주세요.
+   - 잘 쓴 표현 2가지
+   - 더 자연스럽게 바꿀 문장 (학생 문장 → 추천 문장)
+   - 오늘의 복습 단어 3개
+
+지금 바로 그 상황의 인물이 되어 영어로 첫인사를 건네세요.` }
+  ],
+  dept: [
+    { id: "y1", em: "📝", title: "상담 메모 → 기록용·학부모 문자 변환", tag: "chat", tool: "제미나이 · ChatGPT 채팅", warn: true,
+      desc: "짧은 메모 하나로 '내부 기록용 글'과 '학부모 문자'를 함께 만들어요. 연습은 반드시 가상 메모로 해요.",
+      fields: [["상담 가능 시간", "평일 16:00~17:00"], ["가상 상담 메모", "학생A 3교시 지각. 전날 늦게 잤다고 함. 친구와 다툼은 없으나 요즘 의욕이 떨어져 보임. 앞으로 기상 알람을 맞추기로 약속함."]],
+      tpl: `당신은 교사의 기록 업무와 학부모 소통을 돕는 상담 비서입니다.
+아래 메모로 목적이 다른 글 2가지를 써 주세요.
+
+[버전 1: 내부 기록용]
+- 개조식, 명사형 끝맺음(~함, ~임)으로 씁니다.
+- 교사의 감정이나 추측은 빼고, 확인된 사실·지도 내용·앞으로의 계획만 씁니다.
+
+[버전 2: 학부모 문자]
+- 정중하고 따뜻한 말투로 씁니다.
+- 인사 → 학생의 좋은 점 → 오늘 나눈 이야기 → 가정 협조 부탁 → 마무리 인사 순서로 씁니다.
+- 학생이나 보호자를 탓하는 느낌이 나지 않게 씁니다.
+- 마지막에 상담 가능 시간({상담 가능 시간})을 자연스럽게 안내합니다.
+
+[꼭 지킬 것]
+- 메모에 없는 사실은 지어내지 마세요.
+
+[메모]
+{가상 상담 메모}` },
+    { id: "y2", em: "🔍", title: "학생부 문장 점검 도우미", tag: "chat", tool: "제미나이 · ChatGPT 채팅", warn: true,
+      desc: "기재 금지 표현, 문체, 맞춤법을 점검하고 다듬은 문장을 제안받아요. 최종 판단은 선생님이, 기준은 최신 기재요령으로 해요.",
+      fields: [["드러내고 싶은 역량", "자기주도적 문제 해결력, 협력적 태도"], ["가상 학생부 초안", "모둠 탐구에서 자료 조사를 맡아 여러 자료를 비교하며 정리함. 발표 준비 과정에서 친구들의 의견을 모아 역할을 나누는 데 도움을 줌."]],
+      tpl: `당신은 학교생활기록부 문장 점검을 돕는 도우미입니다.
+아래 [초안]을 점검해 표와 목록으로 알려 주세요.
+
+1. 기재 유의 표현 찾기: 수상 실적, 공인어학성적, 교외 활동, 사교육 유발 요소, 특정 기관·상호명, 부모의 사회경제적 지위를 암시하는 표현이 있는지
+2. 문체와 맞춤법: 주어-서술어 호응, 오탈자, 명사형 끝맺음(~함, ~임)을 지켰는지
+3. 대략적인 글자 수(공백 포함)
+4. 다듬은 문장 1개: '{드러내고 싶은 역량}'이 잘 드러나게
+
+[꼭 지킬 것]
+- 초안에 없는 활동이나 사실은 절대 지어내지 마세요. 있는 내용만 다듬어 주세요.
+- 점검 기준이 확실하지 않은 부분은 '확인 필요'라고 표시해 주세요.
+
+[초안]
+{가상 학생부 초안}` },
+    { id: "y3", em: "📱", title: "모바일 카드형 행사 안내 웹페이지", tag: "app", tool: "제미나이 캔버스",
+      desc: "링크 하나로 휴대폰에서 보는 행사 안내장이에요. D-Day, 준비물 체크, 언어 전환이 들어가요. 04차시처럼 깃허브에 올리면 주소로 나눠 줄 수 있어요.",
+      fields: [["행사명", "2027학년도 OO중학교 2학년 진로체험 현장학습"], ["일시·장소", "2027년 5월 14일(금) 08:30~16:00 / 국립부산과학관"], ["준비물", "편한 복장, 개인 물병, 필기도구, 멀미약(필요한 경우)"], ["일정", "08:30 학교 출발 / 10:00 전시관 관람 / 12:00 점심 / 14:00 진로 특강 / 16:00 학교 도착"]],
+      tpl: `학부모와 학생이 휴대폰으로 링크만 눌러 볼 수 있는 '카드형 행사 안내 웹페이지'를 HTML 파일 하나로 만들어 주세요.
+
+[행사 정보]
+- 행사명: {행사명}
+- 일시·장소: {일시·장소}
+- 준비물: {준비물}
+- 일정: {일정}
+
+[필수 기능]
+1. 맨 위에 행사 제목과 'D-Day' 표시를 크게 넣어 주세요.
+2. 준비물을 눌러서 직접 체크해 보는 체크리스트를 넣어 주세요.
+3. 오른쪽 위에 [한국어 / English / Tiếng Việt / 中文] 언어 전환 버튼을 넣고, 화면 맨 아래에 "번역은 참고용이며, 중요한 내용은 학교로 문의해 주세요"라고 적어 주세요.
+4. 유의사항은 접었다 펼 수 있게 해 주세요.
+
+[꼭 지킬 것]
+- 교사 개인 휴대폰 번호 같은 개인정보는 넣지 말고, 연락처는 학교 대표번호 자리만 비워 두세요.` }
+  ],
+  mine: [
+    { id: "z1", em: "🧩", title: "나만의 프롬프트 만들기", tag: "both", tool: "어디서나",
+      desc: "빈칸만 채우면 내 교과·업무에 맞는 프롬프트가 완성돼요. 위의 예시들도 모두 이 틀로 만들었어요.",
+      fields: [["나의 역할", "중학교 과학 교사"], ["대상", "중학교 1학년 학생"], ["대상의 특징", "기초가 부족한 학생이 섞여 있음"], ["내가 줄 자료", "단원명과 학습 목표"], ["원하는 결과물", "5문항 퀴즈 웹앱"], ["꼭 지킬 규칙", "정답을 바로 알려 주지 말고 힌트를 먼저 줄 것"], ["결과 모양", "HTML 파일 하나, 글자는 크고 깔끔하게"]],
+      tpl: `당신은 {나의 역할}를 돕는 AI 도우미입니다.
+
+[대상]
+- 대상: {대상}
+- 특징: {대상의 특징}
+
+[목표]
+- 내가 주는 {내가 줄 자료}를 바탕으로 {원하는 결과물}을 만들어 주세요.
+
+[꼭 지킬 규칙]
+1. {꼭 지킬 규칙}
+2. 학생 이름 등 개인정보는 쓰지 말고, 필요하면 '학생A'처럼 가명으로 쓰세요.
+3. 모르는 내용은 지어내지 말고 '확인 필요'라고 표시하세요.
+
+[결과 모양]
+- {결과 모양}` }
+  ]
+};
+let extraSel = {};
+let extraVals = store.get("v3extra", {}); if (!extraVals || typeof extraVals !== "object") extraVals = {};
+function extraText(it) {
+  return it.tpl.replace(/\{([^}]+)\}/g, (_, k) => {
+    const f = it.fields.find(x => x[0] === k);
+    const v = (extraVals[it.id] || {})[k];
+    return (v != null && v.trim() !== "") ? v.trim() : (f ? f[1] : k);
+  });
+}
+function extraHTML(sub) {
+  const list = EXTRA[sub] || EXTRA.subj;
+  const sel = Math.min(extraSel[sub] || 0, list.length - 1), it = list[sel];
+  const tagTxt = { chat: "채팅형", app: "웹앱형", both: "채팅 · 웹앱" }[it.tag];
+  const vals = extraVals[it.id] || {};
+  const head = { subj: ["교과별 실습", "수업과 평가에 바로 쓰는 프롬프트예요."], dept: ["부서별 실습", "행정·교무 업무를 줄이는 프롬프트예요."], mine: ["나만의 템플릿", "빈칸을 채워 내 프롬프트를 완성해요."] }[sub];
+  return `<div class="page-in">
+    <p class="kick">더 해보기 · 일찍 끝났거나 연수 뒤에 혼자</p>
+    <h1>${esc(head[0])}</h1>
+    <p class="lead">${esc(head[1])} 빈칸을 고치면 오른쪽 프롬프트가 바로 바뀌어요.</p>
+    ${list.length > 1 ? `<div class="xtabs" role="group" aria-label="실습 고르기">${list.map((x, i) => `<button type="button" data-xsel="${sub}:${i}" aria-pressed="${i === sel}"><span aria-hidden="true">${x.em}</span>${esc(x.title)}<em class="xt xt-${x.tag}">${({ chat: "채팅형", app: "웹앱형", both: "채팅·웹앱" })[x.tag]}</em></button>`).join("")}</div>` : ""}
+    <div class="pgrid xgrid">
+      <div>
+        <div class="xhead"><span class="xem" aria-hidden="true">${it.em}</span><div><h2>${esc(it.title)}</h2><p><em class="xt xt-${it.tag}">${tagTxt}</em> ${esc(it.tool)}</p></div></div>
+        <p class="xdesc">${esc(it.desc)}</p>
+        ${it.warn ? `<div class="note warn"><b>가상 자료로만 연습해요.</b> 실제 학생 이름·상담 내용·학생부 문장은 넣지 마세요. 채워 둔 예시도 지어낸 내용이에요.</div>` : ""}
+        <div class="xfields">${it.fields.map(f => { const v = vals[f[0]]; const long = f[1].length > 40; return `<label><span>${esc(f[0])}</span>${long ? `<textarea rows="3" data-xf="${it.id}|${esc(f[0])}" placeholder="${esc(f[1])}">${esc(v || "")}</textarea>` : `<input type="text" data-xf="${it.id}|${esc(f[0])}" placeholder="${esc(f[1])}" value="${esc(v || "")}">`}</label>`; }).join("")}</div>
+        <p class="hint">비워 두면 흐린 글씨의 예시가 그대로 들어가요. 고친 내용은 이 컴퓨터에만 저장돼요.</p>
+        <button class="btn sm line" type="button" data-xreset="${it.id}">예시로 되돌리기</button>
+      </div>
+      <div>
+        <div class="prompt">
+          <div class="prompt-h"><strong>프롬프트 <span class="where ${it.tag === "app" ? "agent" : "chat"}">${it.tag === "app" ? "제미나이 캔버스에 붙여 넣기" : "채팅 창에 붙여 넣기"}</span></strong></div>
+          <pre id="xtext">${esc(extraText(it))}</pre>
+          <div class="prompt-f"><small>${esc(it.title)}</small><button class="btn sm yel" type="button" id="xCopy">복사하기</button></div>
+        </div>
+        ${it.tag === "app" ? `<div class="note info">캔버스에서 <b>내보내기 → 코드 다운로드</b>로 받은 파일 이름을 index.html로 바꾸면, 04 실습처럼 깃허브에 올려 주소로 나눠 줄 수 있어요.</div>` : `<div class="note info">같은 프롬프트를 제미나이 <b>Gem</b>이나 ChatGPT <b>GPT</b>로 저장하면 매번 붙여 넣지 않아도 돼요.</div>`}
+        <div class="safe"><span aria-hidden="true">🔒</span><span><b>안전 약속</b> AI가 만든 글은 그대로 쓰지 말고, 사실과 표현을 선생님이 꼭 확인해요.</span></div>
+      </div>
+    </div>
+  </div>`;
+}
+
 /* ── 메뉴 ── */
 const MENU = [
   { id: "home", label: "홈" },
   { id: "am", label: "실습", prac: AM, main: true },
+  { id: "extra", label: "더 해보기", subs: [["subj", "교과별"], ["dept", "부서별"], ["mine", "나만의 템플릿"]] },
   { id: "terms", label: "용어 정리" },
   { id: "help", label: "도움말", subs: [["faq", "막혔을 때"], ["privacy", "개인정보 신호등"]] },
   { id: "share", label: "공유·설문", subs: [["gallery", "앱 갤러리"], ["survey", "만족도 설문"]] }
@@ -874,6 +1080,7 @@ function route() {
   if (m.id === "home") v.innerHTML = homeHTML();
   else if (m.id === "terms") v.innerHTML = termsHTML();
   else if (m.prac) v.innerHTML = practiceHTML(PRACTICES.find(p => p.id === sub));
+  else if (m.id === "extra") v.innerHTML = extraHTML(sub);
   else if (m.id === "help") { v.innerHTML = helpHTML(sub); if (sub === "privacy") showLamp("r"); }
   else if (m.id === "share") { v.innerHTML = shareHTML(sub); if (sub === "gallery") loadGallery(); }
   const titleBits = [m.label]; if (m.prac) { const p = PRACTICES.find(x => x.id === sub); titleBits.push(p.no + " " + p.short); }
@@ -882,6 +1089,13 @@ function route() {
   const sg = $("#sign"); if (sg) setTimeout(() => sg.classList.add("go"), 300);
 }
 window.addEventListener("hashchange", route);
+document.addEventListener("input", e => {
+  const f = e.target.closest("[data-xf]"); if (!f) return;
+  const [id, k] = f.dataset.xf.split("|");
+  (extraVals[id] = extraVals[id] || {})[k] = f.value; store.set("v3extra", extraVals);
+  const it = [...EXTRA.subj, ...EXTRA.dept, ...EXTRA.mine].find(x => x.id === id);
+  const t = $("#xtext"); if (t && it) t.textContent = extraText(it);
+});
 
 /* ── 상호작용 ── */
 function toggleStep(el) {
@@ -901,6 +1115,16 @@ document.addEventListener("click", async e => {
   if (e.target.closest("#copyBtn")) {
     const b = $("#copyBtn"); const ok = await copyText($("#ptext").textContent);
     if (ok) { b.textContent = "복사됐어요 ✓"; toast("복사했어요. 붙여 넣으세요 (Ctrl+V)"); setTimeout(() => { if ($("#copyBtn")) $("#copyBtn").textContent = "복사하기"; }, 1800); }
+    else toast("복사가 안 돼요. 글자를 드래그해서 복사해 주세요");
+    return;
+  }
+  const xs = e.target.closest("[data-xsel]");
+  if (xs) { const [sb, i] = xs.dataset.xsel.split(":"); extraSel[sb] = +i; const keep = window.scrollY; route(); window.scrollTo(0, keep); return; }
+  const xr = e.target.closest("[data-xreset]");
+  if (xr) { delete extraVals[xr.dataset.xreset]; store.set("v3extra", extraVals); const keep = window.scrollY; route(); window.scrollTo(0, keep); toast("예시로 되돌렸어요"); return; }
+  if (e.target.closest("#xCopy")) {
+    const b = $("#xCopy"); const ok = await copyText($("#xtext").textContent);
+    if (ok) { b.textContent = "복사됐어요 ✓"; toast("복사했어요. 붙여 넣으세요 (Ctrl+V)"); setTimeout(() => { if ($("#xCopy")) $("#xCopy").textContent = "복사하기"; }, 1800); }
     else toast("복사가 안 돼요. 글자를 드래그해서 복사해 주세요");
     return;
   }
